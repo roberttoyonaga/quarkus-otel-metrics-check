@@ -7,11 +7,11 @@
 #
 # Then, build the image with:
 #
-# docker build -f src/main/docker/Dockerfile.native -t quarkus/jvm-metrics-check .
+# docker build -f src/main/docker/Dockerfile.native -t quarkus/quarkus-otel-metrics-check .
 #
 # Then run the container using:
 #
-# docker run -i --rm -p 8080:8080 quarkus/jvm-metrics-check
+# docker run -i --rm -p 8080:8080 quarkus/quarkus-otel-metrics-check
 #
 # The ` registry.access.redhat.com/ubi10/ubi-minimal:10.3` base image is based on UBI 9.
 # To use UBI 8, switch to `quay.io/ubi8/ubi-minimal:8.10`.

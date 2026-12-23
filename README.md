@@ -1,4 +1,4 @@
-# jvm-metrics-check
+# quarkus-otel-metrics-check
 
 A minimal Quarkus app that exports the OpenTelemetry JVM metrics to a local
 OpenTelemetry Collector. The collector writes every export to a file, and a
@@ -46,7 +46,7 @@ java -jar target/quarkus-app/quarkus-run.jar &
 # or native mode, default config (no JFR)
 export GRAALVM_HOME=/path/to/mandrel-or-graalvm   # or add -Dquarkus.native.container-build=true
 ./mvnw package -DskipTests -Dnative
-./target/jvm-metrics-check-1.0.0-SNAPSHOT-runner &
+./target/quarkus-otel-metrics-check-1.0.0-SNAPSHOT-runner &
 
 ./scripts/load.sh 20
 sleep 6                                       # let one more export go out
@@ -75,7 +75,7 @@ every build.
 
 ```bash
 podman run --rm --network host --cpus=2 -v "$PWD/target:/app:Z" \
-  registry.access.redhat.com/ubi10/ubi-minimal /app/jvm-metrics-check-1.0.0-SNAPSHOT-runner
+  registry.access.redhat.com/ubi10/ubi-minimal /app/quarkus-otel-metrics-check-1.0.0-SNAPSHOT-runner
 ```
 
 With Mandrel 25.0.5.1, `jvm.cpu.limit` is 0 if the executable was built on a
