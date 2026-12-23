@@ -1,0 +1,21 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+exporters:
+  # One summary line per export in the collector's console, to confirm data arrives
+  debug:
+    verbosity: basic
+  # Every export as one OTLP JSON line, read by scripts/list-metrics.sh
+  file:
+    path: /out/metrics.jsonl
+
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      exporters: [debug, file]
